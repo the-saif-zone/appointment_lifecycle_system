@@ -1,5 +1,5 @@
 # CRM Appointment Lifecycle System
-Managed automation infrastructure for Go HighLevel (GHL) agencies. Six modular n8n workflows handling appointment confirmation, timed reminders, no-show detection, and re-engagement — backed by PostgreSQL state tracking, retry logic, and a dead-letter queue. Eliminates no-shows, automates follow-up, and maintains a full audit trail without manual intervention.
+Managed automation infrastructure for Go HighLevel (GHL) agencies. Six modular n8n workflows handling appointment confirmation, timed reminders, no-show detection, and re-engagement, backed by PostgreSQL state tracking, retry logic, and a dead-letter queue. Eliminates no-shows, automates follow-up, and maintains a full audit trail without manual intervention.
 
 **Demo:** Coming Soon | **Stack:** n8n · PostgreSQL · Supabase · GoHighLevel API
 
@@ -9,7 +9,7 @@ Managed automation infrastructure for Go HighLevel (GHL) agencies. Six modular n
 
 Service-based businesses lose significant revenue to no-shows and manual follow-up gaps. Most GHL agencies rely on static GHL automations with no state tracking, no retry logic, and no visibility into what failed and why.
 
-This system replaces that with a fully managed, multi-workflow automation layer that handles the entire appointment lifecycle — from booking to re-engagement — with production-grade reliability.
+This system replaces that with a fully managed, multi-workflow automation layer that handles the entire appointment lifecycle, from booking to re-engagement, with production-grade reliability.
 
 ---
 
@@ -173,7 +173,7 @@ Permanent failure store. Never updated.
 Every incoming webhook is checked against `appointment_id` before any processing begins. Duplicate webhook deliveries are silently dropped at the intake layer.
 
 **State machine design**
-`appointment_events.status` follows a strict progression. No workflow advances state without reading current state first. Status is never assumed — always read from Postgres.
+`appointment_events.status` follows a strict progression. No workflow advances state without reading current state first. Status is never assumed, always read from Postgres.
 
 **CRM-agnostic data layer**
 `client_id` is the system's internal identifier — not GHL's `locationId`. All queries filter by `client_id`. `platform` column enables multi-CRM reporting without schema changes.
@@ -252,7 +252,7 @@ IF retry_count < 3
 2. Clone all 6 workflows into client's n8n Cloud instance
 3. Replace `{{CLIENT_ID}}`, `{{PLATFORM}}`, `{{GHL_API_KEY}}` across all workflows
 4. Create Header Auth credential with client's GHL API key
-5. Run Workflow 6 (Backfill) once — disable after successful sync
+5. Run Workflow 6 (Backfill) once, disable after successful sync
 6. Confirm GHL webhook is live and fire a test appointment end-to-end
 
 ---
